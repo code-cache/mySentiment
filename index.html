@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" class="transition-colors duration-500">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Sentiment Podcast</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script>
+    // Dark mode toggle shared across all pages
+    document.addEventListener('DOMContentLoaded', () => {
+      const html = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+
+      // Load saved theme preference
+      if (localStorage.theme === 'dark') {
+        html.classList.add('dark');
+      }
+
+      // Apply toggle functionality
+      toggle.addEventListener('click', () => {
+        html.classList.toggle('dark');
+        localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+      });
+    });
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100">
+
+  <!-- Header shared across all pages -->
+  <header class="bg-blue-800 dark:bg-gray-800 text-white shadow">
+    <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+      <h1 class="text-2xl font-bold">My Sentiment</h1>
+      <div class="flex items-center space-x-4">
+        <nav class="hidden md:flex space-x-4">
+          <a href="index.html" class="hover:underline">Home</a>
+          <a href="episodes.html" class="hover:underline">Episodes</a>
+          <a href="about.html" class="hover:underline">About</a>
+          <a href="contact.html" class="hover:underline">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="bg-white dark:bg-gray-700 text-gray-900 dark:text-white px-3 py-1 rounded-lg border border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-600 transition">🌙 / ☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Example Hero Section -->
+  <section class="bg-blue-100 dark:bg-gray-700 py-16 text-center">
+    <div class="max-w-5xl mx-auto">
+      <h2 class="text-4xl font-bold mb-4">Welcome to My Sentiment</h2>
+      <p class="text-lg mb-6">Exploring technology, innovation, and stories that shape our world.</p>
+      <a href="episodes.html" class="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800">Explore Episodes</a>
+    </div>
+  </section>
+
+  <!-- Shared Content Section Template -->
+  <section class="max-w-6xl mx-auto py-16 px-4">
+    <h3 class="text-3xl font-semibold mb-8 text-blue-800 dark:text-blue-300 text-center">Featured Episodes</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
+        <h4 class="font-bold text-lg mb-2">The Anthropocene Epoch: Shaping Earth's Future</h4>
+        <p class="text-gray-600 dark:text-gray-400 mb-4">The arrival of the Anthropocene is our final warning on climate.
+We have instigated a sixth mass extinction of other species,
+changed the biosphere and altered ocean chemistry.</p>
+        <a href="episode-detail.html" class="text-blue-700 dark:text-blue-400 hover:underline">Listen now →</a>
+      </div>
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
+        <h4 class="font-bold text-lg mb-2">ChatGPT by OpenAI and my speculations on it.</h4>
+        <p class="text-gray-600 dark:text-gray-400 mb-4">It is possible that our online world will be filled with interesting text that nobody ever wrote, or fascinating photographs of people and places that do not exist. Let's reflect on that.</p>
+        <a href="episode-detail.html" class="text-blue-700 dark:text-blue-400 hover:underline">Listen now →</a>
+      </div>
+      <div class="bg-white dark:bg-gray-800 p-6 rounded-xl shadow">
+        <h4 class="font-bold text-lg mb-2">AI, it's impact and should we be worried?</h4>
+        <p class="text-gray-600 dark:text-gray-400 mb-4">AI is a much bigger change than we actually
+think it is. It can change how we think and create, perhaps
+even how we understand our place within the world</p>
+        <a href="episode-detail.html" class="text-blue-700 dark:text-blue-400 hover:underline">Listen now →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer shared across all pages -->
+  <footer class="bg-blue-900 dark:bg-gray-800 text-white text-center py-4">
+    <p>&copy; 2025 My Sentiment Podcast. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
